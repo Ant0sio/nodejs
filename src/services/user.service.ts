@@ -1,16 +1,15 @@
 import {userRepository} from "../repositories/user.repository";
 import {IUser, IUserDTO} from "../interfaces/user.interface";
 
-class UserService {
-    public getAll():Promise<IUser[]>{
-        return userRepository.getAll()
+class UserService{
+    public async getAll():Promise<IUser[]>{
+        return await userRepository.getAll()
     }
-    public getById(userId:string):Promise<IUser> {
-        return userRepository.getById(userId)
+    public async create(user:IUserDTO):Promise<IUser> {
+        return await userRepository.create(user)
     }
-    public create(user:IUserDTO):Promise<IUser> {
-        return userRepository.create(user)
+    public async getById(userId:string):Promise<IUser> {
+        return await userRepository.getById(userId)
     }
 }
-
 export const userService = new UserService();
