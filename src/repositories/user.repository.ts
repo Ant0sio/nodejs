@@ -1,9 +1,9 @@
-import {IUser, IUserDTO} from "../interfaces/user.interface";
 import {User} from "../models/user.model";
+import {IUser, IUserDTO} from "../interfaces/user.interface";
 
 class UserRepository {
-    public  getAll():Promise<IUser[]>{
-        return  User.find()
+    public getAll():Promise<IUser[]> {
+        return User.find()
     }
     public create(user:IUserDTO):Promise<IUser>{
         return User.create(user)
@@ -13,4 +13,4 @@ class UserRepository {
     }
 }
 
-export const userRepository = new UserRepository();
+export const userRepository=new UserRepository();
