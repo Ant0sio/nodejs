@@ -11,6 +11,13 @@ class UserRepository {
     public getById(userId:string):Promise<IUser>{
         return User.findById(userId)
     }
+    public  updateById(userId:string, dto:IUserDTO):Promise<IUser>{
+       return  User.findByIdAndUpdate(userId,{name:dto.name,surname:dto.surname,age:dto.age},{new:true})
+    }
+    public deleteById(userId:string){
+        return User.deleteOne({_id: userId})
+    }
 }
+
 
 export const userRepository=new UserRepository();

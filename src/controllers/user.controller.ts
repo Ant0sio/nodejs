@@ -19,6 +19,17 @@ class UserController{
         const data= await userService.getById(userId)
         res.status(StatusCodesEnum.OK).json(data);
     }
+    public async updateById(req:Request,res:Response){
+        const {userId}=req.params;
+        const dto=req.body as IUserDTO;
+        const result=await userService.updateById(userId,dto)
+        res.status(StatusCodesEnum.NO_CONTENT).json(result);
+    }
+    public async deleteById(req:Request,res:Response){
+        const {userId}=req.params;
+       const result= await userService.deleteById(userId);
+        res.status(StatusCodesEnum.NO_CONTENT).json(result);
+    }
 };
 
 export const userController=new UserController();

@@ -11,6 +11,12 @@ class UserService{
     public async getById(userId:string):Promise<IUser>{
         return await userRepository.getById(userId)
     }
+    public async updateById(id:string,dto:IUserDTO):Promise<IUser>{
+        return await userRepository.updateById(id,dto)
+    }
+    public async deleteById(userId:string){
+        return await userRepository.deleteById(userId)
+    }
 }
 
 export const userService = new UserService();
