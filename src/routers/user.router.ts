@@ -1,6 +1,6 @@
-import {Router} from "express";
+import { Router } from "express";
 
-import {userController} from "../controllers/user.controller";
+import { userController } from "../controllers/user.controller";
 
 const router = Router();
 
@@ -10,9 +10,8 @@ router.post("/", userController.create);
 
 router.get("/:userId", userController.getById);
 
-router.put("/:userId",userController.updateById);
+router.put("/:userId", userController.updateById);
 
-router.delete("/:userId",userController.deleteById)
-
+router.delete("/:userId", userController.deleteById);
 
 export const userRouter = router;

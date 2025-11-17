@@ -1,21 +1,19 @@
-import {Schema,model} from "mongoose";
-import {IUser} from "../interfaces/user.interface";
+import { model, Schema } from "mongoose";
 
+import { IUser } from "../interfaces/user.interface";
 
- const userSchema=new Schema({
-     name:{type:String,required:true},
-     surname:{type:String,required:true},
-     age:{type:Number,required:true},
+const userSchema = new Schema(
+    {
+        name: { type: String, required: true },
+        surname: { type: String, required: true },
+        age: { type: Number, required: true },
+    },
+    {
+        timestamps: true,
+        versionKey: false,
+    },
+);
 
- },
-{
-   timestamps:true,
-   versionKey: false,
-}
- )
+const User = model<IUser>("user", userSchema);
 
- const User=model<IUser>("user", userSchema);
-
- export {
-     User
- }
+export { User };
